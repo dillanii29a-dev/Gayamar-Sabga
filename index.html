@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#fdfbf7">
+<meta name="description" content="Gayamar Sabga · Diccionario Gunagaya–Español · Primera fase del proyecto cultural digital para la juventud Guna">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<title>Gayamar Sabga · Diccionario Guna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────── */
+:root {
+  --bg:#fdfbf7; --bg2:#f5f0e6; --bg3:#ede8db;
+  --surface:#ffffff; --surface2:#f8f4ed;
+  --border:#e2d9c8; --border2:#cfc3a8;
+  --gold:#8a6410; --gold-lt:#b5891a; --gold-pale:#f5e9c8; --gold-dim:rgba(138,100,16,.10);
+  --red:#8b2e22; --teal:#1a6e5a; --teal-dim:rgba(26,110,90,.10);
+  --text:#231c10; --text2:#5a4e36; --muted:#8c7e66;
+  --radius:12px; --radius-sm:8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.6}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input{font-family:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ── MOLA PANELS EN HERO ────────────────── */
+.hero-mola-left,
+.hero-mola-right {
+  position:absolute;top:0;bottom:0;
+  width:clamp(40px,8vw,80px);
+  opacity:.55;pointer-events:none;
+}
+.hero-mola-left  { left:0; }
+.hero-mola-right { right:0; }
+@media(max-width:374px){
+  .hero-mola-left,.hero-mola-right{width:30px;opacity:.4}
+}
+
+/* ── LAYOUT ─────────────────────────────── */
+.app-shell{max-width:900px;margin:0 auto;padding:0 16px 90px}
+
+/* ── HERO ───────────────────────────────── */
+.hero{
+  width:100vw;margin-left:calc(-50vw + 50%);
+  background:linear-gradient(160deg,#2a1d0a 0%,#3d2b0f 55%,#2a1d0a 100%);
+  border-bottom:3px solid #c49a2e;
+  padding:24px 20px 22px;text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(196,154,46,.10) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-stripe{
+  height:5px;width:100%;margin-bottom:18px;
+  background:repeating-linear-gradient(90deg,#c49a2e 0,#c49a2e 16px,#8b2e22 16px,#8b2e22 32px,#1a7a68 32px,#1a7a68 48px,#c49a2e 48px);
+  opacity:.82;
+}
+.hero-badge{
+  display:inline-block;background:rgba(196,154,46,.18);border:1px solid rgba(196,154,46,.3);
+  border-radius:20px;padding:3px 12px;font-size:10px;color:#f0d880;
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;
+}
+.hero-title{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(24px,6vw,48px);font-weight:700;
+  color:#f0e0a0;letter-spacing:.02em;line-height:1.12;position:relative;
+}
+.hero-sub{
+  font-size:clamp(10px,2vw,13px);color:rgba(240,224,160,.5);
+  letter-spacing:.14em;text-transform:uppercase;margin-top:5px;
+}
+.hero-desc{
+  font-size:clamp(11px,1.8vw,13px);color:rgba(240,224,160,.55);
+  max-width:500px;margin:10px auto 0;line-height:1.6;
+}
+.hero-stats{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;
+}
+.stat-pill{
+  background:rgba(196,154,46,.13);border:1px solid rgba(196,154,46,.25);
+  border-radius:20px;padding:4px 12px;font-size:11px;color:#f0d890;font-weight:500;
+}
+
+/* ── SEARCH ─────────────────────────────── */
+.search-section{
+  padding:14px 0 10px;position:sticky;top:0;z-index:50;
+  background:linear-gradient(var(--bg) 88%,transparent);
+}
+.search-wrap{position:relative;display:flex;gap:8px;align-items:center}
+.search-box{
+  flex:1;background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius);color:var(--text);font-size:16px;
+  padding:12px 44px 12px 16px;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+  box-shadow:0 1px 6px rgba(0,0,0,.05);
+}
+.search-box::placeholder{color:var(--muted)}
+.search-box:focus{border-color:var(--gold-lt);box-shadow:0 0 0 3px rgba(181,137,26,.12)}
+.search-clear{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:18px;display:none;background:none;border:none;cursor:pointer;padding:2px;
+}
+.search-clear.visible{display:block}
+.lang-toggle{
+  display:flex;background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;flex-shrink:0;
+  box-shadow:0 1px 4px rgba(0,0,0,.05);
+}
+.lang-btn{
+  padding:8px 12px;font-size:12px;font-weight:600;
+  color:var(--muted);transition:all .15s;white-space:nowrap;letter-spacing:.04em;
+}
+.lang-btn.active{background:var(--gold);color:#fff}
+
+/* ── TABS ───────────────────────────────── */
+.tabs{
+  display:flex;border-bottom:1.5px solid var(--border);
+  margin-bottom:18px;overflow-x:auto;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  padding:10px 14px;font-size:12px;font-weight:500;
+  color:var(--muted);border-bottom:2px solid transparent;
+  white-space:nowrap;transition:color .15s,border-color .15s;flex-shrink:0;
+}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.tab:hover:not(.active){color:var(--text2)}
+
+/* ── WORD OF DAY ────────────────────────── */
+.wotd-card{
+  background:linear-gradient(135deg,var(--surface),var(--surface2));
+  border:1.5px solid var(--border2);border-left:4px solid var(--gold-lt);
+  border-radius:var(--radius);padding:18px 20px;margin-bottom:16px;
+  position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+.wotd-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold-lt),var(--teal),var(--red));
+}
+.wotd-label{
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:7px;
+  display:flex;align-items:center;gap:6px;
+}
+.wotd-guna{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(20px,4.5vw,30px);color:var(--gold);font-weight:700;margin-bottom:5px;
+}
+.wotd-es{font-size:14px;color:var(--text2);line-height:1.55}
+.wotd-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.wotd-btn{
+  font-size:12px;font-weight:500;padding:5px 14px;
+  border-radius:20px;border:1px solid;transition:all .15s;
+}
+.btn-fav{border-color:var(--gold-lt);color:var(--gold)}
+.btn-fav:hover,.btn-fav.active{background:var(--gold);color:#fff}
+.btn-share{border-color:var(--border2);color:var(--text2)}
+.btn-share:hover{border-color:var(--gold-lt);color:var(--gold)}
+.btn-random{border-color:var(--teal);color:var(--teal)}
+.btn-random:hover{background:var(--teal);color:#fff}
+
+/* ── RESULTS META ───────────────────────── */
+.results-meta{
+  font-size:12px;color:var(--muted);margin-bottom:12px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.results-meta span{color:var(--gold);font-weight:600}
+
+/* ── ENTRY CARD ─────────────────────────── */
+.entry-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:0;margin-bottom:8px;
+  transition:border-color .2s,box-shadow .15s;overflow:hidden;
+  box-shadow:0 1px 4px rgba(0,0,0,.04);
+  animation:fadeIn .18s ease both;
+}
+.entry-card:hover{border-color:var(--border2);box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.entry-main{padding:13px 15px;display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.entry-left{flex:1;min-width:0}
+.entry-guna{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(16px,3vw,19px);color:var(--gold);font-weight:600;line-height:1.3;
+}
+.entry-guna em{font-size:12px;color:var(--muted);font-family:'Inter',sans-serif;font-style:normal;margin-left:6px}
+.entry-es{font-size:14px;color:var(--text2);margin-top:3px;line-height:1.45}
+.entry-es mark{background:rgba(181,137,26,.18);color:var(--gold);border-radius:2px;padding:0 2px}
+.entry-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.fav-btn{color:var(--muted);font-size:18px;padding:2px;transition:color .15s,transform .15s}
+.fav-btn:hover{color:var(--gold-lt);transform:scale(1.2)}
+.fav-btn.active{color:var(--gold)}
+.entry-variants{
+  padding:0 15px 12px;border-top:1px solid var(--border);
+  padding-top:10px;display:none;background:var(--bg2);
+}
+.entry-variants.open{display:block}
+.variants-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:600}
+.variant-list{display:flex;flex-wrap:wrap;gap:6px}
+.variant-tag{
+  background:var(--gold-dim);border:1px solid rgba(138,100,16,.2);
+  border-radius:20px;padding:3px 10px;font-size:12px;color:var(--gold);
+}
+
+/* ── ALPHABET ───────────────────────────── */
+.alpha-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.alpha-btn{
+  width:40px;height:40px;border-radius:8px;
+  background:var(--surface);border:1px solid var(--border);
+  font-size:14px;font-weight:600;color:var(--text2);
+  transition:all .15s;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+.alpha-btn:hover,.alpha-btn.active{background:var(--gold);color:#fff;border-color:var(--gold)}
+.alpha-section-title{
+  font-family:'Playfair Display',serif;font-size:26px;color:var(--gold);
+  border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:14px;font-weight:700;
+}
+
+/* ── EMPTY STATE ────────────────────────── */
+.empty-state{text-align:center;padding:48px 20px;color:var(--muted)}
+.empty-state .e-icon{font-size:36px;margin-bottom:12px;opacity:.5}
+.empty-state p{font-size:14px;line-height:1.6}
+
+/* ── LOAD MORE ──────────────────────────── */
+.load-more{
+  display:block;width:100%;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);color:var(--text2);font-size:14px;font-weight:500;
+  padding:13px;margin-top:10px;transition:all .15s;text-align:center;
+}
+.load-more:hover{border-color:var(--gold-lt);color:var(--gold)}
+
+/* ── BIBLIOTECA ─────────────────────────── */
+.bib-intro{
+  background:var(--surface);border:1px solid var(--border);
+  border-left:4px solid var(--gold-lt);border-radius:0 var(--radius) var(--radius) 0;
+  padding:14px 16px;margin-bottom:18px;font-size:14px;color:var(--text2);line-height:1.7;
+}
+.bib-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.bib-filter-btn{
+  padding:5px 12px;border-radius:20px;border:1px solid var(--border);
+  background:var(--surface);color:var(--muted);font-size:12px;font-weight:500;
+  cursor:pointer;transition:all .15s;
+}
+.bib-filter-btn:hover,.bib-filter-btn.active{
+  background:var(--gold-pale);color:var(--gold);border-color:var(--gold-lt);font-weight:600;
+}
+.bib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.bib-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;display:flex;flex-direction:column;gap:8px;
+  transition:border-color .2s,box-shadow .15s;box-shadow:0 1px 4px rgba(0,0,0,.04);
+}
+.bib-card:hover{border-color:var(--border2);box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.bib-icon{font-size:22px;line-height:1}
+.bib-title{font-family:'Playfair Display',serif;font-size:15px;color:var(--text);font-weight:500;line-height:1.3}
+.bib-meta{font-size:11px;color:var(--muted)}
+.bib-tag{
+  display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;
+  background:var(--gold-pale);color:var(--gold);border:1px solid rgba(138,100,16,.2);
+  letter-spacing:.04em;text-transform:uppercase;align-self:flex-start;
+}
+.bib-btn{
+  margin-top:4px;padding:7px 14px;border-radius:8px;border:1px solid var(--gold-lt);
+  color:var(--gold);font-size:12px;font-weight:500;text-align:center;
+  transition:all .15s;cursor:pointer;align-self:flex-start;
+}
+.bib-btn:hover{background:var(--gold);color:#fff}
+.bib-empty{
+  text-align:center;padding:40px 20px;
+  background:var(--surface);border:2px dashed var(--border2);
+  border-radius:var(--radius);color:var(--muted);
+}
+.bib-empty h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--text2);margin-bottom:8px}
+.bib-empty p{font-size:13px;line-height:1.7}
+
+/* ── MAPA ───────────────────────────────── */
+.mapa-header{
+  background:var(--surface);border:1px solid var(--border);
+  border-left:4px solid var(--teal);border-radius:0 var(--radius) var(--radius) 0;
+  padding:14px 16px;margin-bottom:16px;
+}
+.mapa-header h2{
+  font-family:'Playfair Display',serif;font-size:18px;color:var(--teal);
+  margin-bottom:6px;
+}
+.mapa-header p{font-size:13px;color:var(--text2);line-height:1.65}
+.mapa-phase{
+  display:inline-block;background:var(--teal-dim);border:1px solid rgba(26,110,90,.25);
+  border-radius:4px;padding:2px 8px;font-size:10px;color:var(--teal);
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;font-weight:600;
+}
+#mapa-container{
+  width:100%;height:420px;border-radius:var(--radius);
+  border:1.5px solid var(--border);overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,.07);
+}
+.territorio-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:16px}
+.territorio-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px;transition:border-color .2s,box-shadow .15s;cursor:pointer;
+  box-shadow:0 1px 4px rgba(0,0,0,.04);
+}
+.territorio-card:hover{border-color:var(--teal);box-shadow:0 3px 10px rgba(26,110,90,.1)}
+.territorio-nombre{font-family:'Playfair Display',serif;font-size:15px;color:var(--teal);font-weight:600;margin-bottom:4px}
+.territorio-tipo{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.territorio-desc{font-size:12px;color:var(--text2);line-height:1.55}
+
+/* ── ABOUT ──────────────────────────────── */
+.about-section{padding:4px 0}
+.about-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;margin-bottom:12px;
+  box-shadow:0 1px 6px rgba(0,0,0,.04);
+}
+.about-card h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);margin-bottom:10px}
+.about-card p,.about-card li{font-size:14px;color:var(--text2);line-height:1.75}
+.about-card ul{list-style:none;padding:0}
+.about-card ul li{padding:4px 0;padding-left:16px;position:relative}
+.about-card ul li::before{content:'◆';position:absolute;left:0;color:var(--gold-lt);font-size:8px;top:8px}
+.about-card a{color:var(--teal)}
+.project-badge{
+  display:inline-block;background:var(--teal-dim);border:1px solid rgba(26,110,90,.25);
+  border-radius:4px;padding:2px 8px;font-size:10px;color:var(--teal);
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;font-weight:600;
+}
+.phase-banner{
+  background:linear-gradient(135deg,#e8f5f1,#f0faf6);
+  border:1px solid rgba(26,110,90,.25);border-left:4px solid var(--teal);
+  border-radius:0 var(--radius) var(--radius) 0;
+  padding:16px 18px;margin-bottom:16px;
+}
+.phase-banner h2{font-family:'Playfair Display',serif;font-size:20px;color:var(--teal);margin-bottom:8px}
+.phase-banner p{font-size:13px;color:#1a4a3a;line-height:1.7}
+
+/* ── BOTTOM NAV ─────────────────────────── */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(14px);
+  border-top:1.5px solid var(--border);display:flex;z-index:100;
+  padding-bottom:env(safe-area-inset-bottom);
+  box-shadow:0 -2px 16px rgba(0,0,0,.06);
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:9px 2px 8px;gap:2px;font-size:9px;color:var(--muted);
+  transition:color .15s;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-item.active{color:var(--gold)}
+.nav-icon{font-size:19px;line-height:1}
+
+/* ── TOAST ──────────────────────────────── */
+.toast{
+  position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--text);border-radius:var(--radius);padding:9px 18px;
+  font-size:13px;color:#fff;opacity:0;transition:all .25s;
+  pointer-events:none;white-space:nowrap;z-index:200;
+  box-shadow:0 6px 24px rgba(0,0,0,.18);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── FOOTER ─────────────────────────────── */
+.app-footer{
+  background:#2a1d0a;color:rgba(240,224,160,.5);
+  padding:24px 20px;text-align:center;margin-top:20px;
+  width:100vw;margin-left:calc(-50vw + 50%);
+}
+.footer-stripe{
+  height:4px;opacity:.65;border-radius:2px;margin-bottom:16px;
+  background:repeating-linear-gradient(90deg,#c49a2e 0,#c49a2e 14px,#8b2e22 14px,#8b2e22 28px,#1a7a68 28px,#1a7a68 42px,#c49a2e 42px);
+}
+.footer-title{font-family:'Playfair Display',serif;font-size:14px;color:rgba(240,224,160,.78);margin-bottom:5px}
+.footer-rule{border:none;border-top:1px solid rgba(196,154,46,.15);margin:10px 0}
+.footer-copy{font-size:12px;line-height:1.8;color:rgba(240,224,160,.45)}
+.footer-copy strong{color:rgba(240,224,160,.72);font-weight:600}
+.footer-notice{
+  margin-top:12px;padding:6px 16px;display:inline-block;
+  background:rgba(196,154,46,.07);border:1px solid rgba(196,154,46,.18);
+  border-radius:20px;font-size:11px;color:rgba(240,224,160,.5);
+}
+
+/* ── ANIMATIONS ─────────────────────────── */
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── SCROLLBAR ──────────────────────────── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── RESPONSIVE ─────────────────────────── */
+@media(max-width:374px){
+  .hero{padding:14px 12px 12px}
+  .hero-title{font-size:21px}
+  .hero-sub{font-size:9px}
+  .app-shell{padding:0 10px 90px}
+  .search-box{font-size:15px;padding:10px 38px 10px 12px}
+  .lang-btn{padding:6px 8px;font-size:10px}
+  .tab{font-size:11px;padding:8px 10px}
+  .alpha-btn{width:32px;height:32px;font-size:12px}
+  .nav-item{font-size:8px}
+  .nav-icon{font-size:17px}
+  .bib-grid{grid-template-columns:1fr}
+  .territorio-cards{grid-template-columns:1fr}
+  #mapa-container{height:320px}
+}
+@media(min-width:375px) and (max-width:413px){
+  .hero-title{font-size:25px}
+  .app-shell{padding:0 13px 90px}
+}
+@media(min-width:414px) and (max-width:479px){
+  .hero-title{font-size:27px}
+}
+@media(min-width:600px) and (max-width:767px){
+  .hero-title{font-size:33px}
+  .app-shell{padding:0 20px 90px}
+}
+@media(min-width:768px){
+  .hero-title{font-size:42px}
+  .app-shell{padding:0 28px 90px}
+  .wotd-guna{font-size:30px}
+  .alpha-btn{width:44px;height:44px}
+  #mapa-container{height:500px}
+}
+@media(max-width:767px){
+  .nav-item,.tab,.lang-btn,.alpha-btn,.wotd-btn,.bib-filter-btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .search-box{font-size:max(16px,1rem)}
+  .app-shell{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <!-- Mola pattern SVG decorativo — inspirado en el reverse appliqué Guna -->
+  <svg class="hero-mola-left" viewBox="0 0 80 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Capa base -->
+    <rect width="80" height="220" fill="#8b2e22" opacity="0.7"/>
+    <!-- Capa media -->
+    <rect x="8" y="8" width="64" height="204" fill="#c49a2e" opacity="0.6"/>
+    <!-- Capa interior -->
+    <rect x="16" y="16" width="48" height="188" fill="#1a7a68" opacity="0.55"/>
+    <!-- Centro oscuro -->
+    <rect x="24" y="24" width="32" height="172" fill="#2a1d0a" opacity="0.8"/>
+    <!-- Motivo pez superior -->
+    <ellipse cx="40" cy="54" rx="14" ry="8" fill="#c49a2e" opacity="0.85"/>
+    <ellipse cx="40" cy="54" rx="9" ry="5" fill="#8b2e22" opacity="0.9"/>
+    <polygon points="54,54 62,48 62,60" fill="#c49a2e" opacity="0.75"/>
+    <circle cx="34" cy="51" r="2.5" fill="#2a1d0a"/>
+    <!-- Diamante central -->
+    <polygon points="40,98 52,112 40,126 28,112" fill="#c49a2e" opacity="0.8"/>
+    <polygon points="40,104 48,112 40,120 32,112" fill="#1a7a68" opacity="0.9"/>
+    <polygon points="40,108 44,112 40,116 36,112" fill="#2a1d0a"/>
+    <!-- Motivo pájaro inferior -->
+    <polygon points="40,158 52,174 28,174" fill="#c49a2e" opacity="0.8"/>
+    <polygon points="40,162 49,172 31,172" fill="#8b2e22" opacity="0.9"/>
+    <circle cx="40" cy="156" r="3.5" fill="#2a1d0a"/>
+    <!-- Zigzag borde derecho -->
+    <polyline points="72,0 72,20 80,30 72,40 80,50 72,60 80,70 72,80 80,90 72,100 80,110 72,120 80,130 72,140 80,150 72,160 80,170 72,180 80,190 72,200 80,210 72,220" fill="none" stroke="#c49a2e" stroke-width="2.5" opacity="0.6"/>
+    <!-- Esquinas decorativas -->
+    <polygon points="24,24 32,24 24,32" fill="#c49a2e" opacity="0.7"/>
+    <polygon points="56,24 64,24 64,32" fill="#c49a2e" opacity="0.7"/>
+    <polygon points="24,196 32,196 24,188" fill="#c49a2e" opacity="0.7"/>
+    <polygon points="56,196 64,196 64,188" fill="#c49a2e" opacity="0.7"/>
+  </svg>
+  <svg class="hero-mola-right" viewBox="0 0 80 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="80" height="220" fill="#8b2e22" opacity="0.7"/>
+    <rect x="8" y="8" width="64" height="204" fill="#c49a2e" opacity="0.6"/>
+    <rect x="16" y="16" width="48" height="188" fill="#1a7a68" opacity="0.55"/>
+    <rect x="24" y="24" width="32" height="172" fill="#2a1d0a" opacity="0.8"/>
+    <ellipse cx="40" cy="54" rx="14" ry="8" fill="#c49a2e" opacity="0.85"/>
+    <ellipse cx="40" cy="54" rx="9" ry="5" fill="#8b2e22" opacity="0.9"/>
+    <polygon points="26,54 18,48 18,60" fill="#c49a2e" opacity="0.75"/>
+    <circle cx="46" cy="51" r="2.5" fill="#2a1d0a"/>
+    <polygon points="40,98 52,112 40,126 28,112" fill="#c49a2e" opacity="0.8"/>
+    <polygon points="40,104 48,112 40,120 32,112" fill="#1a7a68" opacity="0.9"/>
+    <polygon points="40,108 44,112 40,116 36,112" fill="#2a1d0a"/>
+    <polygon points="40,158 52,174 28,174" fill="#c49a2e" opacity="0.8"/>
+    <polygon points="40,162 49,172 31,172" fill="#8b2e22" opacity="0.9"/>
+    <circle cx="40" cy="156" r="3.5" fill="#2a1d0a"/>
+    <polyline points="8,0 8,20 0,30 8,40 0,50 8,60 0,70 8,80 0,90 8,100 0,110 8,120 0,130 8,140 0,150 8,160 0,170 8,180 0,190 8,200 0,210 8,220" fill="none" stroke="#c49a2e" stroke-width="2.5" opacity="0.6"/>
+    <polygon points="24,24 32,24 24,32" fill="#c49a2e" opacity="0.7"/>
+    <polygon points="56,24 64,24 64,32" fill="#c49a2e" opacity="0.7"/>
+    <polygon points="24,196 32,196 24,188" fill="#c49a2e" opacity="0.7"/>
+    <polygon points="56,196 64,196 64,188" fill="#c49a2e" opacity="0.7"/>
+  </svg>
+  <div class="hero-stripe"></div>
+  <div class="hero-badge">Primera Fase · Proyecto Cultural Digital</div>
+  <h1 class="hero-title">Gayamar Sabga</h1>
+  <p class="hero-sub">Diccionario Gunagaya · Español</p>
+  <p class="hero-desc">Una plataforma para la juventud Guna y todo aquel que quiera aprender, preservar y celebrar nuestra lengua y cultura.</p>
+  <div class="hero-stats">
+    <span class="stat-pill" id="stat-total">Cargando…</span>
+    <span class="stat-pill">Pueblo Guna · Panamá</span>
+    <span class="stat-pill">Funciona sin internet</span>
+  </div>
+</header>
+
+<div class="app-shell">
+
+  <!-- SEARCH -->
+  <div class="search-section">
+    <div class="search-wrap">
+      <input class="search-box" id="searchInput" type="search"
+             placeholder="Buscar palabra en Gunagaya…" autocomplete="off" autocorrect="off" spellcheck="false">
+      <button class="search-clear" id="clearBtn">✕</button>
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="langGuna" onclick="setLang('guna')">Guna</button>
+        <button class="lang-btn" id="langEs" onclick="setLang('es')">ES</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" data-tab="inicio"     onclick="showTab('inicio')">Inicio</button>
+    <button class="tab"        data-tab="explorar"   onclick="showTab('explorar')">A–Z</button>
+    <button class="tab"        data-tab="favoritos"  onclick="showTab('favoritos')">♥ Guardados</button>
+    <button class="tab"        data-tab="biblioteca" onclick="showTab('biblioteca')">Biblioteca</button>
+    <button class="tab"        data-tab="mapa"       onclick="showTab('mapa')">Mapa</button>
+    <button class="tab"        data-tab="sobre"      onclick="showTab('sobre')">Sobre</button>
+  </div>
+
+  <!-- PANEL: INICIO -->
+  <div id="panel-inicio" class="panel">
+    <div class="wotd-card" id="wotdCard">
+      <div class="wotd-label">⭐ Palabra del día</div>
+      <div class="wotd-guna" id="wotdGuna">—</div>
+      <div class="wotd-es" id="wotdEs">—</div>
+      <div class="wotd-actions">
+        <button class="wotd-btn btn-fav" id="wotdFavBtn" onclick="toggleFavById(wotdId)">♥ Guardar</button>
+        <button class="wotd-btn btn-random" onclick="loadRandomWord()">↺ Otra</button>
+        <button class="wotd-btn btn-share" onclick="shareWord()">⬆ Compartir</button>
+      </div>
+    </div>
+    <div id="resultsArea"></div>
+  </div>
+
+  <!-- PANEL: EXPLORAR A-Z -->
+  <div id="panel-explorar" class="panel" style="display:none">
+    <div class="alpha-grid" id="alphaGrid"></div>
+    <div id="alphaResults"></div>
+  </div>
+
+  <!-- PANEL: FAVORITOS -->
+  <div id="panel-favoritos" class="panel" style="display:none">
+    <div id="favResults"></div>
+  </div>
+
+  <!-- PANEL: BIBLIOTECA PDF -->
+  <div id="panel-biblioteca" class="panel" style="display:none">
+    <div class="bib-intro">
+      La <strong style="color:var(--gold)">Biblioteca Documental</strong> reúne materiales de investigación, cultura, historia y lengua del pueblo Guna. Los documentos se irán incorporando conforme avance el proyecto. Para abrir un PDF toca el botón correspondiente.
+    </div>
+    <div class="bib-filter" id="bibFilter"></div>
+    <div class="bib-grid" id="bibGrid"></div>
+  </div>
+
+  <!-- PANEL: MAPA -->
+  <div id="panel-mapa" class="panel" style="display:none">
+    <div class="mapa-header">
+      <span class="mapa-phase">Primera fase · En desarrollo</span>
+      <h2>Territorios del Pueblo Guna</h2>
+      <p>Explora los territorios ancestrales del pueblo Guna en Panamá y Colombia. Toca cada marcador en el mapa para conocer su historia y ubicación. Esta sección se irá enriqueciendo con más información cultural en fases futuras del proyecto.</p>
+    </div>
+    <div id="mapa-container"></div>
+    <div class="territorio-cards" id="territorioCards"></div>
+  </div>
+
+  <!-- PANEL: SOBRE -->
+  <div id="panel-sobre" class="panel" style="display:none">
+    <div class="about-section">
+
+      <div class="phase-banner">
+        <h2>Primera Fase del Proyecto</h2>
+        <p>Esta plataforma es el inicio de un proyecto cultural digital dedicado a la <strong>juventud Guna</strong> y a todo aquel que desee aprender, preservar y celebrar la lengua gunagaya y la rica cultura del pueblo Guna de Panamá. En fases futuras se incorporarán más recursos culturales, audiovisuales y comunitarios.</p>
+      </div>
+
+      <div class="about-card">
+        <span class="project-badge">Investigación en desarrollo</span>
+        <h3>Sobre el Diccionario</h3>
+        <p>El <em>Gayamar Sabga</em> (diccionario escolar) es parte del <strong>Proyecto de Implementación de la Educación Bilingüe Intercultural (EBI) Guna</strong>, ejecutado por los <strong>Congresos Generales Gunas</strong> de Panamá con apoyo de la Agencia Española de Cooperación Internacional para el Desarrollo (AECID).</p>
+      </div>
+
+      <div class="about-card">
+        <h3>👥 Investigadores y Autores</h3>
+        <ul>
+          <li><strong>Reuter Orán B.</strong> — autor principal, lingüista guna</li>
+          <li><strong>Aiban Wagua</strong> — dirección técnica, teólogo e intelectual guna</li>
+          <li><strong>Lino Smith</strong> — trabajo fundacional</li>
+          <li><strong>Equipo EBI Guna</strong> — coordinación lingüística</li>
+          <li>Ilustraciones por <strong>Ologwagdi</strong></li>
+          <li>Consultores: Héctor Smith, Artinelio Hernández, Eriberto González y colaboradores de la comunidad guna</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h3>🌺 La Lengua Gunagaya</h3>
+        <p>El gunagaya (también dulegaya, "lengua del pueblo") es el idioma del pueblo Guna, habitantes ancestrales del archipiélago de Guna Yala en Panamá y de regiones de Colombia. Es una lengua de la familia chibchana con alrededor de 50,000 hablantes activos. Su alfabeto oficial consta de <strong style="color:var(--gold)">15 letras</strong>: a, b, d, e, g, i, l, m, n, o, r, s, u, w, y.</p>
+      </div>
+
+      <div class="about-card">
+        <h3>📊 Estado del proyecto</h3>
+        <ul>
+          <li>Fase actual: <span style="color:var(--teal);font-weight:500">Primera fase — Diccionario digital</span></li>
+          <li>Entradas: <span id="about-count">—</span> palabras documentadas</li>
+          <li>Próximas fases: Biblioteca ampliada, materiales audiovisuales, cultura y tradiciones</li>
+          <li>ISBN de la obra original: 978-9962-00-844-6</li>
+        </ul>
+        <p style="margin-top:10px;font-size:13px;color:var(--muted)">Este diccionario continúa creciendo. Nuevas palabras, significados y materiales culturales se incorporan conforme avanza la investigación.</p>
+      </div>
+
+      <div class="about-card">
+        <h3>📚 Cita académica</h3>
+        <p style="font-size:13px;font-style:italic;color:var(--text2)">Orán B., Reuter y Wagua, Aiban. (2011). <em>Gayamar Sabga: Diccionario escolar gunagaya-español</em>. Equipo EBI Guna / Congresos Generales Gunas / AECID. ISBN 978-9962-00-844-6.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /app-shell -->
+
+<!-- FOOTER -->
+<footer class="app-footer">
+  <div class="footer-stripe"></div>
+  <div class="footer-title">Gayamar Sabga · Diccionario Gunagaya – Español</div>
+  <hr class="footer-rule">
+  <div class="footer-copy">
+    <strong>Diseño y desarrollo del sitio web © A. M. Paredes</strong> · Todos los derechos reservados.<br>
+    Los derechos de la investigación, contenido lingüístico y obra impresa pertenecen a sus autores originales.<br>
+    Proyecto independiente de digitalización con fines educativos y de preservación cultural.
+  </div>
+  <div class="footer-notice">🌿 Primera fase · Este proyecto seguirá creciendo para la juventud Guna</div>
+</footer>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-inicio"     onclick="showTab('inicio')">
+    <span class="nav-icon">🏠</span><span>Inicio</span>
+  </button>
+  <button class="nav-item" id="nav-explorar"          onclick="showTab('explorar')">
+    <span class="nav-icon">🔤</span><span>A–Z</span>
+  </button>
+  <button class="nav-item" id="nav-favoritos"         onclick="showTab('favoritos')">
+    <span class="nav-icon">♥</span><span>Guardados</span>
+  </button>
+  <button class="nav-item" id="nav-biblioteca"        onclick="showTab('biblioteca')">
+    <span class="nav-icon">📄</span><span>Biblioteca</span>
+  </button>
+  <button class="nav-item" id="nav-mapa"              onclick="showTab('mapa')">
+    <span class="nav-icon">🗺</span><span>Mapa</span>
+  </button>
+  <button class="nav-item" id="nav-sobre"             onclick="showTab('sobre')">
+    <span class="nav-icon">ℹ</span><span>Sobre</span>
+  </button>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- LEAFLET para el mapa -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+<script>
+/* ══════ STATE ══════ */
+let dict = [];
+let searchLang = 'guna';
+let favorites = new Set(JSON.parse(localStorage.getItem('guna_favs') || '[]'));
+let currentTab = 'inicio';
+let displayCount = 40;
+let wotdId = null;
+let mapaInit = false;
+
+/* ══════ TERRITORIOS ══════
+   COORDENADAS VERIFICADAS:
+   - Guna Yala: archipiélago costeño, Panamá norte-caribe
+   - Madungandí: interior panameño, cuenca del lago Bayano (represa)
+   - Wargandí: Darién panameño, sur de Madungandí
+   - Arquía (Ibgigundiwala): Unguía, Chocó, Colombia
+   - Caimán Nuevo (Magilagundiwala): Acandí, Chocó, Colombia
+   - Dagargunyala: zona histórica costera panameña
+══════ */
+const TERRITORIOS = [
+  {
+  
+    
+    nombre: 'Comarca de Guna Yala Gaigirgordub (El Porvenir)',
+    tipo: 'Capital de la Comarca Guna Yala',
+    lat: 9.5588615,
+    lng: -78.9531613,
+    desc: 'Centro administrativo y capital de Guna Yala. Ubicada en una pequeña isla que cuenta con una pista de aterrizaje, oficina de migración y la sede de las autoridades gubernamentales de la comarca.',
+    color: '#8a6410'
+
+
+  },
+  {
+  nombre: 'Comarca Madungandí',
+    tipo: 'Sede Administrativa · Akua Yala',
+    lat: 9.1703383,
+    lng: -78.8002561,
+    desc: 'Ubicada en el sector de Akua Yala, Alto Bayano. Es el centro político de la comarca continental, donde el pueblo Guna protege los bosques primarios y las cuencas que alimentan el lago Bayano.',
+    color: '#1a6e5a'
+  },
+  {
+    
+    nombre: 'Comarca Wargandí (Mortí)',
+    tipo: 'Sede Administrativa · Darién',
+    lat: 8.9831429,
+    lng: -78.0662158,
+    desc: 'Ubicada en la comunidad de Mortí. Es el centro político y cultural de la comarca Wargandí, situada en la cuenca alta del río Chucunaque. Sus habitantes son guardianes de la selva virgen del Darién.',
+   color: '#2e5a27'
+
+  },
+  {
+   nombre: 'Arquía (Guna Dule)',
+    tipo: 'Resguardo Indígena · Colombia',
+    lat: 8.016688,
+    lng: -77.0769668,
+    desc: 'Comunidad ancestral Guna Dule en el municipio de Unguía, Chocó. Representa la presencia histórica del pueblo Tule en el lado colombiano de la frontera, manteniendo su lengua y tradiciones textiles.',
+    color: '#b22222'
+  },
+  {
+    nombre: 'Wagiilagundiwala (Caimán Nuevo)',
+    tipo: 'Resguardo Indígena · Colombia',
+    lat: 8.2709439,
+    lng: -76.7590548,
+    desc: 'Ubicada entre los municipios de Necoclí y Turbo, Antioquia. Es una de las comunidades más grandes del pueblo Guna Dule en Colombia, famosa por la preservación de la técnica de la Mola y su organización tradicional.',
+    color: '#b22222'
+  },
+  {
+   
+    nombre: 'Dagargunyala (Cerro Tacarcuna)',
+    tipo: 'Territorio Ancestral Sagrado',
+    lat: 7.9958322,
+    lng: -77.4809023,
+    desc: 'Lugar de origen espiritual del pueblo Guna en la Serranía del Darién. Sede de las comunidades Bugguru y Baya. Es el punto más alto de la región y corazón de la cosmogonía Tule.',
+    color: '#FFD700' // Dorado, por su carácter sagrado y espiritual
+
+  }
+];
+
+const CATEGORIAS = ['Todos', 'Lengua', 'Cultura', 'Historia', 'Territorio', 'Educación'];
+
+/* ══════════════════════════════════════════════════════════════
+   BIBLIOTECA DE PDFs — GUÍA PARA AGREGAR DOCUMENTOS
+   ══════════════════════════════════════════════════════════════
+
+   PASO 1 — Coloca tus PDFs en la carpeta "pdf/" del proyecto:
+   ┌─────────────────────────────────┐
+   │  diccionario-guna/              │
+   │  ├── index.html                 │
+   │  ├── diccionario.json           │
+   │  ├── sw.js                      │
+   │  ├── manifest.json              │
+   │  └── pdf/                       │  ← AQUÍ van tus PDFs
+   │      ├── diccionario-guna.pdf   │
+   │      ├── cultura-guna.pdf       │
+   │      └── historia-guna.pdf      │
+   └─────────────────────────────────┘
+
+   PASO 2 — Agrega cada PDF al array de abajo usando esta estructura:
+   {
+     titulo:  'Nombre del documento que verá el usuario',
+     autor:   'Nombre del autor o institución',
+     año:     '2024',
+     cat:     'Lengua',     ← debe ser uno de: Lengua / Cultura / Historia / Territorio / Educación
+     archivo: 'pdf/nombre-exacto-del-archivo.pdf'   ← ruta relativa desde la carpeta del proyecto
+   }
+
+   CATEGORÍAS disponibles:
+   - 'Lengua'      → gramáticas, alfabetos, estudios lingüísticos
+   - 'Cultura'     → molas, cantos, tradiciones, cosmovisión
+   - 'Historia'    → documentos históricos, cronología del pueblo Guna
+   - 'Territorio'  → mapas, comarcas, geografía
+   - 'Educación'   → materiales pedagógicos, EBI, cartillas
+
+   EJEMPLO COMPLETO (descomenta las líneas quitando las //):
+══════════════════════════════════════════════════════════════ */
+const PDFS = [
+  // { titulo:'Diccionario Gunagaya–Español (original)',  autor:'Reuter Orán B. · Aiban Wagua', año:'2011', cat:'Lengua',     archivo:'pdf/diccionario_guna.pdf' },
+  // { titulo:'Gramática de la Lengua Guna',              autor:'Equipo EBI Guna',              año:'2010', cat:'Lengua',     archivo:'pdf/gramatica-guna.pdf' },
+  // { titulo:'Historia del Pueblo Guna',                 autor:'Aiban Wagua',                  año:'2000', cat:'Historia',   archivo:'pdf/historia-guna.pdf' },
+  // { titulo:'Las Molas: Arte Textil Guna',              autor:'',                             año:'',     cat:'Cultura',    archivo:'pdf/molas-arte-guna.pdf' },
+  // { titulo:'Comarca Guna Yala: Territorio y Autonomía',autor:'Congreso General Guna',        año:'2015', cat:'Territorio', archivo:'pdf/comarca-guna-yala.pdf' },
+  // { titulo:'Materiales EBI Guna',                      autor:'AECID · Equipo EBI',           año:'2011', cat:'Educación',  archivo:'pdf/materiales-ebi.pdf' },
+];
+
+/* ══════ CARGA DATOS ══════ */
+async function loadDict() {
+  try {
+    const r = await fetch('diccionario.json');
+    dict = await r.json();
+    dict = dict.filter(e => e.primary && e.es && !e.primary.includes('·') &&
+      e.primary.length < 60 && e.es.length < 200);
+    document.getElementById('stat-total').textContent = `${dict.length.toLocaleString()} palabras`;
+    document.getElementById('about-count').textContent = dict.length.toLocaleString();
+    buildAlpha();
+    loadWotd();
+  } catch(err) {
+    document.getElementById('resultsArea').innerHTML =
+      `<p style="color:var(--muted);text-align:center;padding:30px">Error cargando diccionario. Ejecuta: <code>python -m http.server 8000</code></p>`;
+  }
+}
+
+/* ══════ PALABRA DEL DÍA ══════ */
+function loadWotd(forceNew = false) {
+  if (!dict.length) return;
+  const today = new Date().toDateString();
+  const stored = localStorage.getItem('guna_wotd');
+  let entry;
+  if (!forceNew && stored) {
+    try {
+      const obj = JSON.parse(stored);
+      if (obj.date === today) entry = dict.find(e => e.id === obj.id);
+    } catch(e) {}
+  }
+  if (!entry) {
+    const pool = dict.filter(e => e.es.length > 15 && e.es.length < 120 && e.primary.length > 3);
+    entry = pool[Math.floor(Math.random() * pool.length)];
+    localStorage.setItem('guna_wotd', JSON.stringify({date: today, id: entry.id}));
+  }
+  wotdId = entry.id;
+  document.getElementById('wotdGuna').textContent = entry.primary;
+  document.getElementById('wotdEs').textContent = entry.es;
+  updateWotdFavBtn();
+}
+function loadRandomWord() { loadWotd(true); }
+function updateWotdFavBtn() {
+  const btn = document.getElementById('wotdFavBtn');
+  if (!btn) return;
+  if (favorites.has(wotdId)) { btn.textContent = '♥ Guardado'; btn.classList.add('active'); }
+  else { btn.textContent = '♥ Guardar'; btn.classList.remove('active'); }
+}
+function shareWord() {
+  const guna = document.getElementById('wotdGuna').textContent;
+  const es = document.getElementById('wotdEs').textContent;
+  const text = `🌺 Palabra Guna del día\n"${guna}" = ${es}\n\nvía Gayamar Sabga`;
+  if (navigator.share) navigator.share({title:'Gayamar Sabga', text});
+  else if (navigator.clipboard) { navigator.clipboard.writeText(text); showToast('¡Copiado!'); }
+}
+
+/* ══════ BÚSQUEDA ══════ */
+const searchInput = document.getElementById('searchInput');
+const clearBtn    = document.getElementById('clearBtn');
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim();
+  clearBtn.classList.toggle('visible', q.length > 0);
+  displayCount = 40;
+  renderResults(q);
+});
+clearBtn.addEventListener('click', () => {
+  searchInput.value = '';
+  clearBtn.classList.remove('visible');
+  displayCount = 40;
+  renderResults('');
+  searchInput.focus();
+});
+function setLang(lang) {
+  searchLang = lang;
+  document.getElementById('langGuna').classList.toggle('active', lang === 'guna');
+  document.getElementById('langEs').classList.toggle('active', lang === 'es');
+  searchInput.placeholder = lang === 'guna' ? 'Buscar en Gunagaya…' : 'Buscar en Español…';
+  const q = searchInput.value.trim();
+  if (q) renderResults(q);
+}
+function normalize(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'');
+}
+function search(query) {
+  const q = normalize(query);
+  if (!q) return [];
+  return dict.filter(e => searchLang === 'guna'
+    ? e.guna.some(g => normalize(g).includes(q))
+    : normalize(e.es).includes(q));
+}
+
+/* ══════ RENDER RESULTADOS ══════ */
+function renderResults(query) {
+  const area  = document.getElementById('resultsArea');
+  const wotd  = document.getElementById('wotdCard');
+  if (!query) { wotd.style.display = ''; area.innerHTML = ''; return; }
+  wotd.style.display = 'none';
+  const results = search(query);
+  if (!results.length) {
+    area.innerHTML = `<div class="empty-state"><div class="e-icon">🔍</div>
+      <p>Sin resultados para "<strong>${escHtml(query)}</strong>"</p>
+      <p style="margin-top:6px;font-size:12px">El alfabeto Guna usa solo: a b d e g i l m n o r s u w y</p></div>`;
+    return;
+  }
+  const shown = results.slice(0, displayCount);
+  const meta  = `<div class="results-meta"><span>${results.length} resultado${results.length!==1?'s':''}</span>
+    <span>${searchLang==='guna'?'En Guna':'En Español'}</span></div>`;
+  const more  = results.length > displayCount
+    ? `<button class="load-more" onclick="loadMore()">Mostrar más (${results.length-displayCount} restantes)</button>` : '';
+  area.innerHTML = meta + shown.map(e => entryCard(e, query)).join('') + more;
+}
+function loadMore() { displayCount += 40; renderResults(searchInput.value.trim()); }
+
+/* ══════ ENTRY CARD ══════ */
+function entryCard(entry, query='') {
+  const isFav = favorites.has(entry.id);
+  const q = query ? normalize(query) : '';
+  function hl(text) {
+    if (!q) return escHtml(text);
+    const norm = normalize(text);
+    const idx  = norm.indexOf(q);
+    if (idx < 0) return escHtml(text);
+    return escHtml(text.slice(0,idx)) + '<mark>' + escHtml(text.slice(idx,idx+q.length)) + '</mark>' + escHtml(text.slice(idx+q.length));
+  }
+  const variants = entry.guna.filter(g => g !== entry.primary);
+  const varHtml  = variants.length
+    ? `<div class="entry-variants" id="var-${entry.id}">
+         <div class="variants-label">Variantes</div>
+         <div class="variant-list">${variants.map(v=>`<span class="variant-tag">${escHtml(v)}</span>`).join('')}</div>
+       </div>` : '';
+  return `<div class="entry-card">
+    <div class="entry-main" onclick="${variants.length?`toggleVar(${entry.id})`:''}">
+      <div class="entry-left">
+        <div class="entry-guna">${hl(entry.primary)}${variants.length?'<em>+</em>':''}</div>
+        <div class="entry-es">${searchLang==='es'?hl(entry.es):escHtml(entry.es)}</div>
+      </div>
+      <div class="entry-right">
+        <button class="fav-btn ${isFav?'active':''}"
+          onclick="event.stopPropagation();toggleFavById(${entry.id})"
+          title="${isFav?'Quitar de favoritos':'Guardar'}">${isFav?'♥':'♡'}</button>
+      </div>
+    </div>${varHtml}</div>`;
+}
+function toggleVar(id) { const el=document.getElementById(`var-${id}`); if(el) el.classList.toggle('open'); }
+
+/* ══════ FAVORITOS ══════ */
+function toggleFavById(id) {
+  if (favorites.has(id)) { favorites.delete(id); showToast('Eliminado'); }
+  else { favorites.add(id); showToast('♥ Guardado'); }
+  localStorage.setItem('guna_favs', JSON.stringify([...favorites]));
+  document.querySelectorAll(`button[onclick*="toggleFavById(${id})"]`).forEach(btn => {
+    btn.textContent = favorites.has(id) ? '♥' : '♡';
+    btn.classList.toggle('active', favorites.has(id));
+  });
+  if (id === wotdId) updateWotdFavBtn();
+  if (currentTab === 'favoritos') renderFavorites();
+}
+function renderFavorites() {
+  const area = document.getElementById('favResults');
+  if (!favorites.size) {
+    area.innerHTML = `<div class="empty-state"><div class="e-icon">♡</div>
+      <p>Aún no tienes palabras guardadas.</p>
+      <p style="margin-top:6px">Toca el corazón en cualquier entrada para guardarla aquí.</p></div>`;
+    return;
+  }
+  const items = [...favorites].map(id => dict.find(e => e.id===id)).filter(Boolean);
+  area.innerHTML = `<div class="results-meta"><span>${items.length} guardada${items.length!==1?'s':''}</span></div>`
+    + items.map(e => entryCard(e)).join('');
+}
+
+/* ══════ ALFABETO ══════ */
+const GUNA_ALPHA = ['a','b','d','e','g','i','l','m','n','o','r','s','u','w','y'];
+function buildAlpha() {
+  const grid = document.getElementById('alphaGrid');
+  grid.innerHTML = GUNA_ALPHA.map(l =>
+    `<button class="alpha-btn" onclick="showAlpha('${l}')">${l.toUpperCase()}</button>`).join('');
+}
+function showAlpha(letter) {
+  document.querySelectorAll('.alpha-btn').forEach(b =>
+    b.classList.toggle('active', b.textContent.toLowerCase()===letter));
+  const results = dict.filter(e => normalize(e.primary).startsWith(letter));
+  const area = document.getElementById('alphaResults');
+  if (!results.length) {
+    area.innerHTML = `<div class="empty-state"><p>No hay entradas para "${letter.toUpperCase()}"</p></div>`;
+    return;
+  }
+  area.innerHTML = `<div class="alpha-section-title">${letter.toUpperCase()}</div>
+    <div class="results-meta"><span>${results.length} entradas</span></div>`
+    + results.slice(0,60).map(e => entryCard(e)).join('')
+    + (results.length>60?`<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:10px">Mostrando 60 de ${results.length}</p>`:'');
+}
+
+/* ══════ BIBLIOTECA ══════ */
+let bibCat = 'Todos';
+function buildBiblioteca() {
+  const filterEl = document.getElementById('bibFilter');
+  filterEl.innerHTML = CATEGORIAS.map(c =>
+    `<button class="bib-filter-btn ${c===bibCat?'active':''}" onclick="setBibCat('${c}')">${c}</button>`
+  ).join('');
+  renderBiblioteca();
+}
+function setBibCat(cat) {
+  bibCat = cat;
+  document.querySelectorAll('.bib-filter-btn').forEach(b =>
+    b.classList.toggle('active', b.textContent===cat));
+  renderBiblioteca();
+}
+function renderBiblioteca() {
+  const grid = document.getElementById('bibGrid');
+  const filtered = bibCat==='Todos' ? PDFS : PDFS.filter(p => p.cat===bibCat);
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="bib-empty" style="grid-column:1/-1">
+      <h3>📄 Biblioteca en construcción</h3>
+      <p>Los documentos PDF se irán incorporando conforme avance el proyecto.<br>
+      Para agregar un PDF colócalo en la carpeta <code style="background:var(--bg2);padding:2px 6px;border-radius:4px">pdf/</code> y agrégalo al listado en el código.</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(p => `
+    <div class="bib-card">
+      <div class="bib-icon">📄</div>
+      <div class="bib-tag">${p.cat}</div>
+      <div class="bib-title">${escHtml(p.titulo)}</div>
+      <div class="bib-meta">${p.autor ? escHtml(p.autor) : ''}${p.año?' · '+p.año:''}</div>
+      <button class="bib-btn" onclick="window.open('${p.archivo}','_blank')">Ver PDF</button>
+    </div>`).join('');
+}
+
+/* ══════ MAPA ══════ */
+function initMapa() {
+  if (mapaInit) return;
+  mapaInit = true;
+
+  const container = document.getElementById('mapa-container');
+
+  let mapRef = null;
+
+  if (typeof L === 'undefined') {
+    container.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;color:var(--muted);padding:20px;text-align:center">
+      <div style="font-size:32px">🗺</div>
+      <p style="font-size:14px">El mapa requiere conexión a internet para cargar.<br>Conéctate y recarga esta sección.</p>
+    </div>`;
+    return;
+  }
+
+  const map = L.map('mapa-container', {
+    center: [8.7, -78.0],
+    zoom: 7,
+    zoomControl: true
+  });
+  mapRef = map;
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors',
+    maxZoom: 18
+  }).addTo(map);
+
+  TERRITORIOS.forEach(t => {
+    const marker = L.circleMarker([t.lat, t.lng], {
+      radius: 10,
+      fillColor: t.color,
+      color: '#fff',
+      weight: 2,
+      opacity: 1,
+      fillOpacity: 0.88
+    }).addTo(map);
+
+    marker.bindPopup(`
+      <div style="font-family:'Inter',sans-serif;min-width:200px">
+        <div style="font-weight:600;font-size:14px;color:${t.color};margin-bottom:3px">${t.nombre}</div>
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#888;margin-bottom:7px">${t.tipo}</div>
+        <div style="font-size:13px;line-height:1.5;color:#333">${t.desc}</div>
+      </div>
+    `, { maxWidth: 260 });
+
+    marker.on('mouseover', function() { this.openPopup(); });
+  });
+
+  renderTerritorioCards();
+}
+
+function renderTerritorioCards() {
+  const el = document.getElementById('territorioCards');
+  el.innerHTML = TERRITORIOS.map(t => {
+    const pais = t.tipo.includes('Colombia') ? '🇨🇴' : '🇵🇦';
+    return `<div class="territorio-card" onclick="flyTo(${t.lat},${t.lng})">
+      <div class="territorio-nombre">${pais} ${t.nombre}</div>
+      <div class="territorio-tipo">${t.tipo}</div>
+      <div class="territorio-desc">${t.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+function flyTo(lat, lng) {
+  if (mapRef) { mapRef.flyTo([lat, lng], 10, { duration: 1.2 }); }
+  else { showTab('mapa'); setTimeout(() => { if (mapRef) mapRef.flyTo([lat, lng], 10); }, 400); }
+}
+
+/* ══════ TABS ══════ */
+function showTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.panel').forEach(p => p.style.display='none');
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  document.getElementById(`panel-${tab}`).style.display = '';
+  document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+  document.getElementById(`nav-${tab}`).classList.add('active');
+
+  const searchSec = document.querySelector('.search-section');
+  searchSec.style.display = (tab==='inicio') ? '' : 'none';
+
+  if (tab==='favoritos')  renderFavorites();
+  if (tab==='biblioteca') buildBiblioteca();
+  if (tab==='mapa')       setTimeout(initMapa, 100);
+}
+
+/* ══════ UTILS ══════ */
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ══════ INIT ══════ */
+loadDict();
+</script>
+
+</body>
+</html>
